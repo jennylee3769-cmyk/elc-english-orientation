@@ -1,0 +1,1686 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 중등 영어 내신 성공 전략 학부모 설명회 | ELC영어 공부방</title>
+  <meta name="description" content="중등 영어 내신 성공 전략 학부모 설명회 - ELC영어 공부방 이정임 원장" />
+
+  <!-- Google Fonts: Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ================================================
+       전역 설정 및 CSS 변수
+    ================================================ */
+    :root {
+      --navy:        #102A43;
+      --blue:        #247BA0;
+      --light-blue:  #EAF4FF;
+      --white:       #FFFFFF;
+      --soft-gray:   #F6F8FB;
+      --gold:        #D9A441;
+      --text-dark:   #1A2D3F;
+      --text-mid:    #4A6278;
+      --text-light:  #7A92A6;
+      --radius-card: 16px;
+      --shadow-soft: 0 4px 20px rgba(16,42,67,0.08);
+      --shadow-md:   0 8px 32px rgba(16,42,67,0.12);
+      --max-width:   480px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background: #E8EDF2;
+      color: var(--text-dark);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* PC에서 중앙 정렬 */
+    .page-wrapper {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      background: var(--white);
+      box-shadow: 0 0 60px rgba(0,0,0,0.15);
+      position: relative;
+    }
+
+    /* ================================================
+       스크롤 페이드인 애니메이션
+    ================================================ */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .fade-in-delay-1 { transition-delay: 0.1s; }
+    .fade-in-delay-2 { transition-delay: 0.2s; }
+    .fade-in-delay-3 { transition-delay: 0.3s; }
+    .fade-in-delay-4 { transition-delay: 0.4s; }
+
+    /* ================================================
+       공통 컴포넌트
+    ================================================ */
+    .section-label {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue);
+      letter-spacing: 0.08em;
+      background: var(--light-blue);
+      padding: 4px 12px;
+      border-radius: 100px;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+    .section-subtitle {
+      font-size: 15px;
+      color: var(--text-mid);
+      line-height: 1.75;
+    }
+
+    /* 이미지 공통 - 이미지 없어도 레이아웃 유지 */
+    .img-wrap {
+      width: 100%;
+      background: var(--soft-gray);
+      overflow: hidden;
+      position: relative;
+    }
+    .img-wrap::before { content: ''; display: block; }
+    .img-ratio-4-5::before  { padding-top: 125%; }
+    .img-ratio-16-9::before { padding-top: 56.25%; }
+    .img-wrap img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ================================================
+       1. 상단 고정 헤더
+    ================================================ */
+    #site-header {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: var(--max-width);
+      z-index: 1000;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255,255,255,0);
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+    #site-header.scrolled {
+      background: rgba(255,255,255,0.97);
+      box-shadow: 0 2px 16px rgba(16,42,67,0.10);
+      backdrop-filter: blur(8px);
+    }
+    .header-logo {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--white);
+      transition: color 0.3s;
+      letter-spacing: -0.02em;
+    }
+    #site-header.scrolled .header-logo { color: var(--navy); }
+
+    .header-btn {
+      padding: 8px 16px;
+      background: var(--gold);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 700;
+      border: none;
+      border-radius: 100px;
+      cursor: pointer;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+    .header-btn:hover { background: #c49030; }
+
+    /* ================================================
+       2. Hero 섹션
+    ================================================ */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+      background: var(--navy);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+    }
+    .hero-bg img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+      display: block;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      /* 상단(체크리스트 영역) 완전 차단 → 중간 인물 노출 → 하단 완전 차단 */
+      background: linear-gradient(
+        180deg,
+        rgba(10,22,36,1.00)  0%,
+        rgba(10,22,36,1.00) 14%,
+        rgba(10,22,36,0.68) 32%,
+        rgba(10,22,36,0.80) 55%,
+        rgba(10,22,36,1.00) 78%,
+        rgba(10,22,36,1.00) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 100px 24px 120px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      border: 1.5px solid var(--gold);
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-title {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.35;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-desc {
+      font-size: 15px;
+      color: rgba(255,255,255,0.82);
+      line-height: 1.8;
+      margin-bottom: 28px;
+    }
+
+    .hero-info-card {
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.20);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 28px;
+      backdrop-filter: blur(8px);
+    }
+    .hero-info-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 0;
+      font-size: 14px;
+      color: rgba(255,255,255,0.9);
+    }
+    .hero-info-row:not(:last-child) {
+      border-bottom: 1px solid rgba(255,255,255,0.10);
+    }
+    .hero-info-icon { font-size: 16px; width: 22px; text-align: center; flex-shrink: 0; }
+
+    .hero-cta {
+      display: block;
+      width: 100%;
+      padding: 17px;
+      background: var(--gold);
+      color: var(--white);
+      font-size: 17px;
+      font-weight: 700;
+      text-align: center;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      min-height: 54px;
+      font-family: inherit;
+    }
+    .hero-cta:hover { background: #c49030; }
+    .hero-cta:active { transform: scale(0.98); }
+
+    /* ================================================
+       3. 공감 섹션
+    ================================================ */
+    #concern {
+      padding: 64px 20px 56px;
+      background: var(--soft-gray);
+    }
+    .concern-header { text-align: center; margin-bottom: 28px; }
+
+    .concern-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 24px;
+      margin-bottom: 24px;
+    }
+    .concern-card {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 16px 14px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .concern-card-icon { font-size: 20px; }
+    .concern-card-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-dark);
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+
+    .concern-highlight {
+      background: var(--navy);
+      border-radius: 14px;
+      padding: 24px 20px;
+      text-align: center;
+    }
+    .concern-highlight p {
+      font-size: 15px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.9);
+      line-height: 1.75;
+    }
+    .concern-highlight strong { color: var(--gold); }
+
+    /* ================================================
+       4. 설명회 핵심 내용 섹션
+    ================================================ */
+    #agenda {
+      padding: 64px 20px 56px;
+      background: var(--white);
+    }
+    .agenda-header { text-align: center; margin-bottom: 32px; }
+
+    .agenda-card {
+      background: var(--soft-gray);
+      border-radius: var(--radius-card);
+      padding: 22px 20px;
+      margin-bottom: 14px;
+      border-left: 4px solid var(--blue);
+    }
+    .agenda-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue);
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+    .agenda-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .agenda-list { list-style: none; }
+    .agenda-list li {
+      font-size: 14px;
+      color: var(--text-mid);
+      padding: 4px 0 4px 16px;
+      position: relative;
+      line-height: 1.6;
+    }
+    .agenda-list li::before {
+      content: '·';
+      position: absolute;
+      left: 4px;
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    /* ================================================
+       5. ELC 학습 관리 시스템
+    ================================================ */
+    #system {
+      padding: 64px 20px 56px;
+      background: var(--soft-gray);
+    }
+    .system-header { text-align: center; margin-bottom: 32px; }
+
+    .timeline { position: relative; padding-left: 28px; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 13px; top: 12px; bottom: 12px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--blue) 0%, var(--light-blue) 100%);
+    }
+    .timeline-item { position: relative; margin-bottom: 28px; }
+    .timeline-item:last-child { margin-bottom: 0; }
+
+    .timeline-dot {
+      position: absolute;
+      left: -21px; top: 4px;
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      background: var(--blue);
+      border: 3px solid var(--white);
+      box-shadow: 0 0 0 2px var(--blue);
+    }
+    .timeline-step {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--blue);
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+    .timeline-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .timeline-desc {
+      font-size: 14px;
+      color: var(--text-mid);
+      line-height: 1.65;
+    }
+
+    /* ================================================
+       6. 실제 수업 분위기
+    ================================================ */
+    #class {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(155deg, #0D2236 0%, #102A43 45%, #1a3d5c 100%);
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    /* 배경 장식 원 */
+    #class::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: rgba(36,123,160,0.15);
+    }
+    #class::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: -40px;
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      background: rgba(217,164,65,0.08);
+    }
+    .class-bg { display: none; }
+    .class-overlay { display: none; }
+    .class-text {
+      position: relative;
+      z-index: 2;
+      padding: 28px 24px 40px;
+    }
+    .class-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+    .class-desc {
+      font-size: 14px;
+      color: rgba(255,255,255,0.83);
+      line-height: 1.8;
+    }
+
+    /* ================================================
+       7. 원장 소개
+    ================================================ */
+    #director {
+      padding: 64px 20px 56px;
+      background: var(--white);
+    }
+    .director-header { text-align: center; margin-bottom: 28px; }
+
+    .director-img {
+      width: 140px; height: 140px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 20px;
+      border: 4px solid var(--light-blue);
+      background: var(--soft-gray);
+      position: relative;
+      flex-shrink: 0;
+    }
+    .director-img img {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .director-name {
+      text-align: center;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 20px;
+    }
+
+    .director-quote {
+      background: var(--soft-gray);
+      border-radius: var(--radius-card);
+      padding: 22px 20px;
+      margin-bottom: 24px;
+      border-left: 4px solid var(--gold);
+    }
+    .director-quote p {
+      font-size: 15px;
+      color: var(--text-dark);
+      line-height: 1.8;
+    }
+    .director-quote p + p { margin-top: 14px; }
+
+    .career-badges {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .career-badge {
+      background: var(--light-blue);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .career-badge-icon { font-size: 18px; flex-shrink: 0; }
+    .career-badge-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.4;
+    }
+
+    /* ================================================
+       8. 설명회 상세 안내
+    ================================================ */
+    #info {
+      padding: 64px 20px 56px;
+      background: var(--soft-gray);
+    }
+    .info-header { text-align: center; margin-bottom: 28px; }
+
+    .info-card {
+      background: var(--white);
+      border-radius: var(--radius-card);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 16px;
+    }
+    .info-row {
+      display: flex;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--soft-gray);
+    }
+    .info-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .info-row:first-child { padding-top: 0; }
+    .info-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--blue);
+      white-space: nowrap;
+      min-width: 68px;
+    }
+    .info-value {
+      font-size: 15px;
+      color: var(--text-dark);
+      line-height: 1.55;
+      font-weight: 500;
+    }
+    .info-value strong { color: var(--navy); font-weight: 700; }
+
+    .info-notice {
+      background: var(--light-blue);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .info-notice p {
+      font-size: 14px;
+      color: var(--text-mid);
+      line-height: 1.7;
+    }
+    .info-notice p + p { margin-top: 8px; }
+    .info-notice p::before { content: '✦ '; color: var(--blue); }
+
+    /* ================================================
+       9. FAQ 아코디언
+    ================================================ */
+    #faq {
+      padding: 64px 20px 56px;
+      background: var(--white);
+    }
+    .faq-header { text-align: center; margin-bottom: 28px; }
+
+    .faq-item {
+      border: 1.5px solid #E0E8F0;
+      border-radius: 14px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .faq-item.open { border-color: var(--blue); }
+
+    .faq-question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-dark);
+      cursor: pointer;
+      gap: 12px;
+      line-height: 1.5;
+      background: none;
+      border: none;
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+    }
+    .faq-icon {
+      flex-shrink: 0;
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      background: var(--soft-gray);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      transition: background 0.2s, transform 0.3s;
+    }
+    .faq-item.open .faq-icon {
+      background: var(--blue);
+      color: var(--white);
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+    .faq-item.open .faq-answer { max-height: 200px; }
+    .faq-answer-inner {
+      padding: 0 18px 18px;
+      font-size: 14px;
+      color: var(--text-mid);
+      line-height: 1.75;
+    }
+
+    /* ================================================
+       10. 마지막 CTA 섹션
+    ================================================ */
+    #final-cta {
+      position: relative;
+      padding: 72px 24px 80px;
+      overflow: hidden;
+      background: linear-gradient(155deg, #0A1B2E 0%, #102A43 50%, #0e2438 100%);
+    }
+    /* 배경 장식 */
+    #final-cta::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 280px; height: 280px;
+      border-radius: 50%;
+      background: rgba(36,123,160,0.12);
+    }
+    #final-cta::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: -60px;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: rgba(217,164,65,0.07);
+    }
+    .final-bg { display: none; }
+    .final-overlay { display: none; }
+
+    .final-content { position: relative; z-index: 2; text-align: center; }
+    .final-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.4;
+      margin-bottom: 14px;
+    }
+    .final-desc {
+      font-size: 15px;
+      color: rgba(255,255,255,0.82);
+      line-height: 1.8;
+      margin-bottom: 10px;
+    }
+    .final-badge {
+      display: inline-block;
+      background: rgba(217,164,65,0.18);
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 7px 20px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+    }
+    .final-btn-wrap { display: flex; flex-direction: column; gap: 12px; }
+
+    .final-btn-cta {
+      background: var(--gold);
+      color: var(--white);
+      font-size: 17px;
+      font-weight: 700;
+      border: none;
+      border-radius: 12px;
+      padding: 17px;
+      width: 100%;
+      cursor: pointer;
+      min-height: 54px;
+      font-family: inherit;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .final-btn-cta:hover { background: #c49030; }
+    .final-btn-cta:active { transform: scale(0.98); }
+
+    .final-btn-call {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.10);
+      border: 1.5px solid rgba(255,255,255,0.32);
+      color: var(--white);
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 12px;
+      padding: 15px;
+      text-decoration: none;
+      min-height: 54px;
+      transition: background 0.2s;
+    }
+    .final-btn-call:hover { background: rgba(255,255,255,0.20); }
+
+    /* ================================================
+       11. 신청 폼 섹션
+    ================================================ */
+    #apply {
+      padding: 64px 20px 56px;
+      background: var(--soft-gray);
+    }
+    .apply-header { text-align: center; margin-bottom: 28px; }
+
+    .form-card {
+      background: var(--white);
+      border-radius: var(--radius-card);
+      padding: 28px 20px;
+      box-shadow: var(--shadow-soft);
+    }
+    .form-group { margin-bottom: 18px; }
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .form-label span { color: #E05B5B; margin-left: 2px; }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--text-dark);
+      border: 1.5px solid #DDE5ED;
+      border-radius: 10px;
+      background: var(--white);
+      transition: border-color 0.2s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--blue);
+    }
+    .form-input.error,
+    .form-select.error,
+    .form-textarea.error { border-color: #E05B5B; }
+    .form-textarea { resize: none; height: 100px; line-height: 1.6; }
+
+    .form-error {
+      font-size: 13px;
+      color: #E05B5B;
+      margin-top: 6px;
+      display: none;
+    }
+    .form-error.show { display: block; }
+
+    .select-wrap { position: relative; }
+    .select-wrap::after {
+      content: '▾';
+      position: absolute;
+      right: 14px; top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-light);
+      pointer-events: none;
+      font-size: 13px;
+    }
+
+    .privacy-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 16px;
+      background: var(--soft-gray);
+      border-radius: 10px;
+      cursor: pointer;
+      margin-bottom: 4px;
+    }
+    .privacy-check {
+      width: 20px; height: 20px;
+      accent-color: var(--navy);
+      flex-shrink: 0;
+      margin-top: 1px;
+      cursor: pointer;
+    }
+    .privacy-text {
+      font-size: 13px;
+      color: var(--text-mid);
+      line-height: 1.65;
+    }
+
+    .submit-btn {
+      display: block;
+      width: 100%;
+      padding: 17px;
+      background: var(--navy);
+      color: var(--white);
+      font-size: 17px;
+      font-weight: 700;
+      text-align: center;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      min-height: 54px;
+      margin-top: 22px;
+      font-family: inherit;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .submit-btn:hover { background: #1a3d5c; }
+    .submit-btn:active { transform: scale(0.98); }
+
+    .form-success { display: none; text-align: center; padding: 40px 20px; }
+    .form-success.show { display: block; }
+    .form-success-icon { font-size: 48px; margin-bottom: 16px; }
+    .form-success h3 { font-size: 20px; font-weight: 800; color: var(--navy); margin-bottom: 10px; }
+    .form-success p { font-size: 15px; color: var(--text-mid); line-height: 1.75; }
+
+    /* ================================================
+       12. 하단 고정 CTA 바
+    ================================================ */
+    #bottom-cta {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: var(--max-width);
+      z-index: 999;
+      padding: 12px 20px;
+      padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+      background: rgba(255,255,255,0.97);
+      box-shadow: 0 -4px 20px rgba(16,42,67,0.12);
+      backdrop-filter: blur(8px);
+      transition: transform 0.3s ease;
+    }
+    #bottom-cta.hidden {
+      transform: translateX(-50%) translateY(120%);
+    }
+    .bottom-cta-btn {
+      display: block;
+      width: 100%;
+      padding: 15px;
+      background: var(--navy);
+      color: var(--white);
+      font-size: 16px;
+      font-weight: 700;
+      text-align: center;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      min-height: 52px;
+      font-family: inherit;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .bottom-cta-btn:hover { background: #1a3d5c; }
+    .bottom-cta-btn:active { transform: scale(0.98); }
+
+    /* ================================================
+       신청 모달
+    ================================================ */
+    #modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10,22,36,0.6);
+      z-index: 2000;
+      align-items: flex-end;
+      justify-content: center;
+      backdrop-filter: blur(4px);
+    }
+    #modal-overlay.open { display: flex; }
+
+    .modal-sheet {
+      background: var(--white);
+      border-radius: 24px 24px 0 0;
+      width: 100%;
+      max-width: var(--max-width);
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px 20px;
+      padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+      animation: slideUp 0.35s ease;
+      position: relative;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to   { transform: translateY(0); }
+    }
+    .modal-handle {
+      width: 40px; height: 4px;
+      background: #DDE5ED;
+      border-radius: 4px;
+      margin: 0 auto 20px;
+    }
+    .modal-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+      padding-right: 44px;
+    }
+    .modal-subtitle {
+      font-size: 13px;
+      color: var(--text-mid);
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+    .modal-close {
+      position: absolute;
+      top: 20px; right: 20px;
+      background: var(--soft-gray);
+      border: none;
+      border-radius: 50%;
+      width: 36px; height: 36px;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-mid);
+    }
+
+    /* ================================================
+       공감 배너 (이미지 대체)
+    ================================================ */
+    .concern-banner {
+      background: linear-gradient(135deg, #102A43 0%, #1a4a70 60%, #247BA0 100%);
+      border-radius: var(--radius-card);
+      padding: 32px 24px;
+      text-align: center;
+      margin-bottom: 0;
+    }
+    .concern-banner-icon { font-size: 36px; margin-bottom: 14px; }
+    .concern-banner-q {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.45;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+    .concern-banner-sub {
+      font-size: 14px;
+      color: rgba(255,255,255,0.7);
+    }
+
+    /* ================================================
+       학습 관리 시스템 배너 (이미지 대체)
+    ================================================ */
+    .system-banner {
+      background: linear-gradient(135deg, #0D2236 0%, #102A43 50%, #1b4266 100%);
+      border-radius: var(--radius-card);
+      padding: 28px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .system-banner-inner { text-align: center; }
+    .system-banner-num {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      border: 1.5px solid var(--gold);
+      padding: 4px 14px;
+      border-radius: 100px;
+      letter-spacing: 0.06em;
+      margin-bottom: 14px;
+    }
+    .system-banner-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    .system-banner-sub {
+      font-size: 15px;
+      color: rgba(255,255,255,0.65);
+      letter-spacing: 0.04em;
+    }
+
+    /* ================================================
+       원장 아바타
+    ================================================ */
+    .director-avatar {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 20px;
+      border: 4px solid var(--light-blue);
+      background: linear-gradient(135deg, #102A43 0%, #247BA0 100%);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ================================================
+       13. Footer
+    ================================================ */
+    #footer {
+      padding: 36px 20px 100px;
+      background: #0D2236;
+      text-align: center;
+    }
+    .footer-brand {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+    .footer-info {
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+      line-height: 2;
+    }
+    .footer-copy {
+      margin-top: 20px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.32);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ================================================
+     ★★★ 설정 영역: 이 곳에서 날짜, 장소, 전화번호 등을 수정하세요 ★★★
+================================================ -->
+<script>
+  const CONFIG = {
+    eventDate:     "2026년 7월 18일 토요일 오전 11:00",
+    eventPlace:    "ELC영어 공부방 상담실\n인천광역시 부평구 부개동",
+    eventTarget:   "예비 중학생 및 중학교 1~3학년 학부모",
+    eventFee:      "무료",
+    eventCapacity: "선착순 12명",
+    deadline:      "2026년 7월 16일 목요일 오후 6시",
+    phone:         "010-5757-3769",
+    email:         "jennylee3769@gmail.com",
+    address:       "인천광역시 부평구 부개동",
+  };
+</script>
+
+<!-- 1. 상단 고정 헤더 -->
+<div id="site-header">
+  <div class="header-logo">ELC영어 공부방</div>
+  <button class="header-btn" onclick="openModal()">설명회 신청</button>
+</div>
+
+<div class="page-wrapper">
+
+  <!-- 2. Hero 섹션 -->
+  <section id="hero">
+    <div class="hero-bg">
+      <!-- 이미지 없으면 네이비 배경으로 자동 대체 -->
+      <img src="hero-consultation.png" alt="ELC영어 공부방 학부모 설명회" onerror="this.style.display='none'" />
+    </div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content fade-in">
+      <div class="hero-tag">2026 학부모 설명회</div>
+      <h1 class="hero-title">
+        중등 영어,<br />
+        성적보다 먼저<br />
+        학습 습관을<br />바꿔야 합니다.
+      </h1>
+      <p class="hero-desc">
+        내신 시험이 가까워질수록 불안해지는 영어,<br />
+        우리 아이에게 맞는 영어 공부 방향을<br />
+        ELC영어 공부방이 함께 찾아드립니다.
+      </p>
+
+      <div class="hero-info-card">
+        <div class="hero-info-row">
+          <span class="hero-info-icon">📅</span>
+          <span id="hero-date"></span>
+        </div>
+        <div class="hero-info-row">
+          <span class="hero-info-icon">📍</span>
+          <span>인천 부평구 부개동</span>
+        </div>
+        <div class="hero-info-row">
+          <span class="hero-info-icon">👨‍👩‍👧</span>
+          <span>학부모 대상 무료 설명회</span>
+        </div>
+        <div class="hero-info-row">
+          <span class="hero-info-icon">🎟</span>
+          <span id="hero-capacity"></span>
+        </div>
+      </div>
+
+      <button class="hero-cta" onclick="openModal()">무료 설명회 신청하기</button>
+    </div>
+  </section>
+
+  <!-- 3. 공감 섹션 -->
+  <section id="concern">
+    <div class="concern-header fade-in">
+      <span class="section-label">학부모 공통 고민</span>
+      <h2 class="section-title">혹시 이런 고민을<br />하고 계신가요?</h2>
+    </div>
+
+    <!-- 공감 배너: 브랜드 그라디언트 -->
+    <div class="concern-banner fade-in">
+      <div class="concern-banner-icon">💬</div>
+      <p class="concern-banner-q">"우리 아이 영어, 이대로 괜찮을까요?"</p>
+      <p class="concern-banner-sub">많은 학부모님이 같은 고민을 하고 계십니다.</p>
+    </div>
+
+    <div class="concern-cards">
+      <div class="concern-card fade-in fade-in-delay-1">
+        <div class="concern-card-icon">😟</div>
+        <div class="concern-card-text">영어 단어를 외워도 시험 점수가 오르지 않아요.</div>
+      </div>
+      <div class="concern-card fade-in fade-in-delay-2">
+        <div class="concern-card-icon">📝</div>
+        <div class="concern-card-text">문법은 배웠는데 문제를 풀면 자꾸 틀려요.</div>
+      </div>
+      <div class="concern-card fade-in fade-in-delay-3">
+        <div class="concern-card-icon">🤷</div>
+        <div class="concern-card-text">숙제를 해도 제대로 공부하는지 모르겠어요.</div>
+      </div>
+      <div class="concern-card fade-in fade-in-delay-4">
+        <div class="concern-card-icon">😰</div>
+        <div class="concern-card-text">중학교 내신 영어를 어떻게 준비해야 할지 막막해요.</div>
+      </div>
+    </div>
+
+    <div class="concern-highlight fade-in">
+      <p>
+        영어는 많이 하는 것보다<br />
+        <strong>우리 아이에게 맞는 방법으로<br />꾸준히 하는 것</strong>이 중요합니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- 4. 설명회 핵심 내용 섹션 -->
+  <section id="agenda">
+    <div class="agenda-header fade-in">
+      <span class="section-label">설명회 커리큘럼</span>
+      <h2 class="section-title">이번 설명회에서<br />알려드립니다</h2>
+    </div>
+
+    <div class="agenda-card fade-in fade-in-delay-1">
+      <div class="agenda-num">01</div>
+      <div class="agenda-title">중등 영어 내신, 무엇이 달라질까요?</div>
+      <ul class="agenda-list">
+        <li>초등 영어와 중등 영어의 차이</li>
+        <li>수행평가와 내신 시험 준비 방법</li>
+      </ul>
+    </div>
+    <div class="agenda-card fade-in fade-in-delay-2">
+      <div class="agenda-num">02</div>
+      <div class="agenda-title">성적이 오르지 않는 진짜 이유</div>
+      <ul class="agenda-list">
+        <li>단어, 문법, 독해 중 부족한 부분 찾기</li>
+        <li>공부 시간보다 중요한 학습 루틴</li>
+      </ul>
+    </div>
+    <div class="agenda-card fade-in fade-in-delay-3">
+      <div class="agenda-num">03</div>
+      <div class="agenda-title">시험 4주 전 내신 대비 전략</div>
+      <ul class="agenda-list">
+        <li>학교별 시험 유형 분석</li>
+        <li>오답 관리와 서술형 대비</li>
+      </ul>
+    </div>
+    <div class="agenda-card fade-in fade-in-delay-4">
+      <div class="agenda-num">04</div>
+      <div class="agenda-title">혼자 공부하는 힘 만들기</div>
+      <ul class="agenda-list">
+        <li>매일 해야 할 영어 공부 루틴</li>
+        <li>부모님이 도와줄 수 있는 현실적인 방법</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. ELC 학습 관리 시스템 -->
+  <section id="system">
+    <!-- 학습 진단 배너: 브랜드 그라디언트 -->
+    <div class="system-banner fade-in">
+      <div class="system-banner-inner">
+        <div class="system-banner-num">4단계</div>
+        <div class="system-banner-title">체계적인 학습 관리 시스템</div>
+        <div class="system-banner-sub">진단 → 계획 → 관리 → 분석</div>
+      </div>
+    </div>
+
+    <div class="system-header fade-in" style="margin-top:36px;">
+      <span class="section-label">ELC 시스템</span>
+      <h2 class="section-title">ELC는 이렇게<br />관리합니다</h2>
+    </div>
+
+    <div class="timeline fade-in">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-step">STEP 1. 학습 진단</div>
+        <div class="timeline-title">현재 실력을 정확히 파악합니다</div>
+        <div class="timeline-desc">현재 실력, 약점, 학습 습관을 꼼꼼히 확인합니다.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-step">STEP 2. 맞춤 학습 계획</div>
+        <div class="timeline-title">학생별로 다른 계획을 세웁니다</div>
+        <div class="timeline-desc">학생별 수준과 학교 시험 일정에 맞춰 계획을 세웁니다.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-step">STEP 3. 매일 학습 관리</div>
+        <div class="timeline-title">균형 잡힌 영어 학습을 유지합니다</div>
+        <div class="timeline-desc">단어, 문법, 독해, 듣기를 균형 있게 관리합니다.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-step">STEP 4. 오답 및 성적 분석</div>
+        <div class="timeline-title">시험 후에도 끝까지 점검합니다</div>
+        <div class="timeline-desc">틀린 문제를 다시 점검하고 시험 전략을 보완합니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 실제 수업 분위기 -->
+  <section id="class">
+    <div class="class-bg">
+      <!-- 이미지에 UI 요소 포함 문제로 그라디언트 배경 사용. 순수 사진으로 교체 시 img 태그 추가 -->
+    </div>
+    <div class="class-overlay"></div>
+    <div class="class-text fade-in">
+      <h2 class="class-title">혼자가 아닌,<br />관리받으며 성장하는<br />영어 공부</h2>
+      <p class="class-desc">
+        ELC영어 공부방은 학생이 매일 해야 할 공부를<br />
+        스스로 해낼 수 있도록 돕습니다.<br />
+        단어, 문법, 독해, 듣기를 균형 있게 관리하며<br />
+        시험 전에는 학교별 내신 전략까지 함께 점검합니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- 7. 원장 소개 -->
+  <section id="director">
+    <div class="director-header fade-in">
+      <span class="section-label">원장 소개</span>
+      <h2 class="section-title">학생의 성적과 마음을<br />함께 살피는 영어 선생님</h2>
+    </div>
+
+    <!-- 원장 아바타: 이니셜 아바타 (실제 원장 사진으로 교체 시 img 태그 추가) -->
+    <div class="director-avatar fade-in">
+      <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:800;color:#fff;letter-spacing:-2px;background:linear-gradient(135deg,#102A43 0%,#247BA0 100%);">이</div>
+    </div>
+
+    <div class="director-name fade-in">이정임 원장</div>
+
+    <div class="director-quote fade-in">
+      <p>30년 동안 학생들의 영어를 가르치며 느낀 것은,<br />성적 향상은 문제를 많이 푸는 것만으로 시작되지 않는다는 점입니다.</p>
+      <p>학생이 자신의 약점을 알고<br />매일 해야 할 공부를 스스로 해낼 수 있을 때<br />영어 실력은 가장 안정적으로 성장합니다.</p>
+      <p>ELC영어 공부방은 학생 한 명 한 명의<br />학습 흐름을 꼼꼼히 살피며<br />영어 자신감을 함께 만들어갑니다.</p>
+    </div>
+
+    <div class="career-badges fade-in">
+      <div class="career-badge">
+        <div class="career-badge-icon">🎓</div>
+        <div class="career-badge-text">영어 강의 경력<br />30년</div>
+      </div>
+      <div class="career-badge">
+        <div class="career-badge-icon">🏫</div>
+        <div class="career-badge-text">영어전문학원<br />운영 경력 10년</div>
+      </div>
+      <div class="career-badge">
+        <div class="career-badge-icon">📚</div>
+        <div class="career-badge-text">중등 내신 및<br />고등 영어 전문</div>
+      </div>
+      <div class="career-badge">
+        <div class="career-badge-icon">✏️</div>
+        <div class="career-badge-text">학생별 맞춤<br />학습 관리</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. 설명회 상세 안내 -->
+  <section id="info">
+    <div class="info-header fade-in">
+      <span class="section-label">설명회 안내</span>
+      <h2 class="section-title">설명회 안내</h2>
+    </div>
+
+    <div class="info-card fade-in">
+      <div class="info-row">
+        <div class="info-label">📅 일시</div>
+        <div class="info-value" id="info-date"></div>
+      </div>
+      <div class="info-row">
+        <div class="info-label">📍 장소</div>
+        <div class="info-value" id="info-place"></div>
+      </div>
+      <div class="info-row">
+        <div class="info-label">👨‍👩‍👧 대상</div>
+        <div class="info-value" id="info-target"></div>
+      </div>
+      <div class="info-row">
+        <div class="info-label">💰 참가비</div>
+        <div class="info-value"><strong id="info-fee"></strong></div>
+      </div>
+      <div class="info-row">
+        <div class="info-label">🎟 정원</div>
+        <div class="info-value"><strong id="info-capacity"></strong></div>
+      </div>
+      <div class="info-row">
+        <div class="info-label">⏰ 마감</div>
+        <div class="info-value" id="info-deadline"></div>
+      </div>
+    </div>
+
+    <div class="info-notice fade-in">
+      <p>좌석이 한정되어 있어 사전 신청이 필요합니다.</p>
+      <p>설명회 후 희망자에 한해 개별 학습 상담도 가능합니다.</p>
+    </div>
+  </section>
+
+  <!-- 9. FAQ 아코디언 -->
+  <section id="faq">
+    <div class="faq-header fade-in">
+      <span class="section-label">자주 묻는 질문</span>
+      <h2 class="section-title">궁금한 점을<br />미리 확인하세요</h2>
+    </div>
+
+    <div class="faq-item fade-in">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        <span>학생도 함께 참석할 수 있나요?</span>
+        <div class="faq-icon">+</div>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">이번 설명회는 학부모님 중심으로 진행됩니다.<br />희망하시는 경우 학생과 함께 상담 일정을 별도로 안내해드립니다.</div>
+      </div>
+    </div>
+
+    <div class="faq-item fade-in fade-in-delay-1">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        <span>설명회 참석 후 꼭 등록해야 하나요?</span>
+        <div class="faq-icon">+</div>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">아닙니다. 설명회는 영어 학습 방향을 안내드리는 자리입니다.<br />등록 여부는 충분히 고민하신 뒤 결정하실 수 있습니다.</div>
+      </div>
+    </div>
+
+    <div class="faq-item fade-in fade-in-delay-2">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        <span>현재 영어 성적이 낮아도 상담이 가능한가요?</span>
+        <div class="faq-icon">+</div>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">물론입니다. 현재 성적보다 중요한 것은 앞으로의 학습 방향입니다.<br />학생의 수준에 맞는 현실적인 학습 계획을 함께 안내해드립니다.</div>
+      </div>
+    </div>
+
+    <div class="faq-item fade-in fade-in-delay-3">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        <span>주차가 가능한가요?</span>
+        <div class="faq-icon">+</div>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">설명회 신청 후 안내 문자를 통해 자세한 주차 정보를 전달드립니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. 마지막 CTA -->
+  <section id="final-cta">
+    <div class="final-bg">
+      <!-- 실제 사진으로 교체 시 img 태그 추가 -->
+    </div>
+    <div class="final-overlay"></div>
+
+    <div class="final-content fade-in">
+      <h2 class="final-title">우리 아이 영어,<br />혼자 고민하지 마세요.</h2>
+      <p class="final-desc">ELC영어 공부방 설명회에서<br />중등 영어 내신의 방향을 함께 찾아보세요.</p>
+      <div class="final-badge">선착순 12명 무료 신청</div>
+
+      <div class="final-btn-wrap">
+        <button class="final-btn-cta" onclick="openModal()">무료 설명회 신청하기</button>
+        <a class="final-btn-call" id="final-call-btn" href="#">📞 전화 상담 문의하기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. 신청 폼 섹션 -->
+  <section id="apply">
+    <div class="apply-header fade-in">
+      <span class="section-label">무료 신청</span>
+      <h2 class="section-title">설명회 신청하기</h2>
+      <p class="section-subtitle">아래 양식을 작성해 주시면<br />담당자가 확인 후 안내 문자를 드립니다.</p>
+    </div>
+
+    <div class="form-card fade-in">
+      <form id="apply-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="name">학부모 성함 <span>*</span></label>
+          <input class="form-input" type="text" id="name" placeholder="성함을 입력해 주세요" autocomplete="name" />
+          <div class="form-error" id="name-error">성함을 입력해 주세요.</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="phone">연락처 <span>*</span></label>
+          <input class="form-input" type="tel" id="phone" placeholder="010-0000-0000" autocomplete="tel" inputmode="numeric" />
+          <div class="form-error" id="phone-error">연락처를 입력해 주세요.</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="grade">학생 학년 <span>*</span></label>
+          <div class="select-wrap">
+            <select class="form-select" id="grade">
+              <option value="">학년을 선택해 주세요</option>
+              <option value="예비중1">예비 중학교 1학년</option>
+              <option value="중1">중학교 1학년</option>
+              <option value="중2">중학교 2학년</option>
+              <option value="중3">중학교 3학년</option>
+            </select>
+          </div>
+          <div class="form-error" id="grade-error">학년을 선택해 주세요.</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="concern">현재 영어 고민</label>
+          <textarea class="form-textarea" id="concern" placeholder="아이의 영어 고민을 자유롭게 적어주세요 (선택)"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="privacy-wrap" for="privacy">
+            <input class="privacy-check" type="checkbox" id="privacy" />
+            <span class="privacy-text">개인정보 수집 및 이용에 동의합니다.<br />수집 항목: 성함, 연락처, 학년 / 목적: 설명회 안내 / 보유기간: 행사 종료 후 즉시 삭제</span>
+          </label>
+          <div class="form-error" id="privacy-error">개인정보 수집 및 이용에 동의해 주세요.</div>
+        </div>
+
+        <button type="submit" class="submit-btn">설명회 신청 완료하기</button>
+      </form>
+
+      <div class="form-success" id="form-success">
+        <div class="form-success-icon">✅</div>
+        <h3>신청이 완료되었습니다!</h3>
+        <p>담당자가 확인 후<br />안내 문자를 드리겠습니다.<br /><br />설명회 날 뵙겠습니다 😊</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13. Footer -->
+  <footer id="footer">
+    <div class="footer-brand">ELC영어 공부방</div>
+    <div class="footer-info">
+      <span id="footer-address"></span><br />
+      <span id="footer-phone"></span><br />
+      <span id="footer-email"></span>
+    </div>
+    <div class="footer-copy">Copyright © 2026 ELC English Study Room. All rights reserved.</div>
+  </footer>
+
+</div><!-- /.page-wrapper -->
+
+<!-- 12. 하단 고정 CTA 바 -->
+<div id="bottom-cta">
+  <button class="bottom-cta-btn" onclick="openModal()">무료 설명회 신청하기 →</button>
+</div>
+
+<!-- 신청 모달 -->
+<div id="modal-overlay" onclick="closeModalOnOverlay(event)">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-title">설명회 신청하기</div>
+    <div class="modal-subtitle" id="modal-deadline-text"></div>
+
+    <form id="modal-form" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="m-name">학부모 성함 <span>*</span></label>
+        <input class="form-input" type="text" id="m-name" placeholder="성함을 입력해 주세요" autocomplete="name" />
+        <div class="form-error" id="m-name-error">성함을 입력해 주세요.</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="m-phone">연락처 <span>*</span></label>
+        <input class="form-input" type="tel" id="m-phone" placeholder="010-0000-0000" autocomplete="tel" inputmode="numeric" />
+        <div class="form-error" id="m-phone-error">연락처를 입력해 주세요.</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="m-grade">학생 학년 <span>*</span></label>
+        <div class="select-wrap">
+          <select class="form-select" id="m-grade">
+            <option value="">학년을 선택해 주세요</option>
+            <option value="예비중1">예비 중학교 1학년</option>
+            <option value="중1">중학교 1학년</option>
+            <option value="중2">중학교 2학년</option>
+            <option value="중3">중학교 3학년</option>
+          </select>
+        </div>
+        <div class="form-error" id="m-grade-error">학년을 선택해 주세요.</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="m-concern">현재 영어 고민</label>
+        <textarea class="form-textarea" id="m-concern" placeholder="아이의 영어 고민을 자유롭게 적어주세요 (선택)"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="privacy-wrap" for="m-privacy">
+          <input class="privacy-check" type="checkbox" id="m-privacy" />
+          <span class="privacy-text">개인정보 수집 및 이용에 동의합니다.<br />수집 항목: 성함, 연락처, 학년 / 목적: 설명회 안내 / 보유기간: 행사 종료 후 즉시 삭제</span>
+        </label>
+        <div class="form-error" id="m-privacy-error">개인정보 수집 및 이용에 동의해 주세요.</div>
+      </div>
+      <button type="submit" class="submit-btn">설명회 신청 완료하기</button>
+    </form>
+
+    <div class="form-success" id="modal-success">
+      <div class="form-success-icon">✅</div>
+      <h3>신청이 완료되었습니다!</h3>
+      <p>담당자가 확인 후<br />안내 문자를 드리겠습니다.<br /><br />설명회 날 뵙겠습니다 😊</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* --------- CONFIG 값으로 페이지 내용 채우기 --------- */
+  function fillConfig() {
+    document.getElementById('hero-date').textContent     = CONFIG.eventDate;
+    document.getElementById('hero-capacity').textContent = CONFIG.eventCapacity;
+    document.getElementById('info-date').textContent     = CONFIG.eventDate;
+    document.getElementById('info-place').innerHTML      = CONFIG.eventPlace.replace('\n', '<br>');
+    document.getElementById('info-target').textContent   = CONFIG.eventTarget;
+    document.getElementById('info-fee').textContent      = CONFIG.eventFee;
+    document.getElementById('info-capacity').textContent = CONFIG.eventCapacity;
+    document.getElementById('info-deadline').textContent = CONFIG.deadline;
+    document.getElementById('final-call-btn').href       = 'tel:' + CONFIG.phone;
+    document.getElementById('modal-deadline-text').textContent
+      = '신청 마감: ' + CONFIG.deadline + ' · ' + CONFIG.eventCapacity;
+    document.getElementById('footer-address').textContent = CONFIG.address;
+    document.getElementById('footer-phone').textContent   = CONFIG.phone;
+    document.getElementById('footer-email').textContent   = CONFIG.email;
+  }
+  fillConfig();
+
+  /* --------- 헤더 스크롤 --------- */
+  const header = document.getElementById('site-header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  /* --------- 하단 CTA 바: 신청 폼 근처에서 숨기기 --------- */
+  const bottomCta = document.getElementById('bottom-cta');
+  new IntersectionObserver((entries) => {
+    bottomCta.classList.toggle('hidden', entries[0].isIntersecting);
+  }, { threshold: 0.15 }).observe(document.getElementById('apply'));
+
+  /* --------- 스크롤 fade-in --------- */
+  const fadeObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        fadeObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => fadeObserver.observe(el));
+
+  /* --------- FAQ 아코디언 --------- */
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  /* --------- 모달 --------- */
+  function openModal() {
+    document.getElementById('modal-overlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    document.getElementById('modal-overlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function closeModalOnOverlay(e) {
+    if (e.target === document.getElementById('modal-overlay')) closeModal();
+  }
+
+  /* --------- 폼 유효성 검사 --------- */
+  function validateField(id, errId, checkFn) {
+    const el  = document.getElementById(id);
+    const err = document.getElementById(errId);
+    const ok  = checkFn(el);
+    el.classList.toggle('error', !ok);
+    err.classList.toggle('show', !ok);
+    return ok;
+  }
+
+  function validateForm(prefix) {
+    const p = prefix ? prefix + '-' : '';
+    const v1 = validateField(p + 'name',    p + 'name-error',    el => el.value.trim().length > 0);
+    const v2 = validateField(p + 'phone',   p + 'phone-error',   el => /^[0-9\-\s]{9,14}$/.test(el.value.trim()));
+    const v3 = validateField(p + 'grade',   p + 'grade-error',   el => el.value !== '');
+    const v4 = validateField(p + 'privacy', p + 'privacy-error', el => el.checked);
+    return v1 && v2 && v3 && v4;
+  }
+
+  /* 실시간 에러 제거 */
+  ['name','phone','grade','concern','privacy'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('change', () => {
+      el.classList.remove('error');
+      const err = document.getElementById(id + '-error');
+      if (err) err.classList.remove('show');
+    });
+  });
+  ['m-name','m-phone','m-grade','m-concern','m-privacy'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('change', () => {
+      el.classList.remove('error');
+      const errId = id + '-error';
+      const err = document.getElementById(errId);
+      if (err) err.classList.remove('show');
+    });
+  });
+
+  /* 섹션 내 폼 제출 */
+  document.getElementById('apply-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (!validateForm('')) return;
+    this.style.display = 'none';
+    document.getElementById('form-success').classList.add('show');
+  });
+
+  /* 모달 폼 제출 */
+  document.getElementById('modal-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (!validateForm('m')) return;
+    this.style.display = 'none';
+    document.getElementById('modal-success').classList.add('show');
+  });
+
+  /* 전화번호 자동 하이픈 */
+  function formatPhone(input) {
+    let v = input.value.replace(/\D/g, '');
+    if (v.length <= 3)      input.value = v;
+    else if (v.length <= 7) input.value = v.slice(0,3) + '-' + v.slice(3);
+    else                    input.value = v.slice(0,3) + '-' + v.slice(3,7) + '-' + v.slice(7,11);
+  }
+  document.getElementById('phone').addEventListener('input',   function() { formatPhone(this); });
+  document.getElementById('m-phone').addEventListener('input', function() { formatPhone(this); });
+</script>
+
+</body>
+</html>
